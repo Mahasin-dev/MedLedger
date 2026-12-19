@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedLedger — B2B Pharmacy Billing, Ledger &amp; Inventory Software</title>
+  <meta
+    name="description"
+    content="MedLedger is a B2B pharmacy billing, ledger, and inventory management software app for medical stores and clinics. MedLedger does not sell medicines directly to consumers."
+  />
+  <style>
+    :root {
+      --bg: #f6faf8;
+      --surface: #ffffff;
+      --surface-alt: #edf6f2;
+      --border: #d5e5de;
+      --text: #12241f;
+      --muted: #4b655d;
+      --primary: #0f766e;
+      --primary-dark: #0a5852;
+      --accent-bg: #e0f5ef;
+      --accent-text: #0b534c;
+      --warn-bg: #fff8e6;
+      --warn-border: #ebd18a;
+      --warn-text: #654705;
+      --radius: 14px;
+      --shadow: 0 6px 24px rgba(15, 45, 38, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 18px;
+      padding: 12px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      font-weight: 800;
+      box-shadow: 0 3px 10px rgba(15, 118, 110, 0.28);
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    nav a {
+      color: var(--muted);
+      padding: 4px 6px;
+      border-radius: 6px;
+    }
+
+    nav a:hover {
+      color: var(--primary-dark);
+      background: var(--accent-bg);
+      text-decoration: none;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 52px 0 36px;
+      background: linear-gradient(180deg, #e7f5f0 0%, var(--bg) 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-bg);
+      color: var(--accent-text);
+      border: 1px solid #b5e0d4;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(1.85rem, 4vw, 2.75rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p.lead {
+      margin: 0 0 20px;
+      max-width: 740px;
+      font-size: 1.05rem;
+      color: var(--muted);
+    }
+
+    .notice-box {
+      max-width: 780px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 0.93rem;
+      margin: 16px 0 22px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: background 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      text-decoration: none;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--primary-dark);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-alt);
+      text-decoration: none;
+    }
+
+    /* Sections */
+    section {
+      padding: 44px 0;
+    }
+
+    section h2 {
+      margin: 0 0 8px;
+      font-size: clamp(1.4rem, 2.6vw, 1.85rem);
+      letter-spacing: -0.015em;
+    }
+
+    .section-sub {
+      margin: 0 0 24px;
+      color: var(--muted);
+      max-width: 720px;
+    }
+
+    /* Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 1.08rem;
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    /* Pricing */
+    .plan {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .plan.featured {
+      border: 2px solid var(--primary);
+      background: #f3fbf8;
+    }
+
+    .plan-tag {
+      display: inline-block;
+      align-self: flex-start;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .price {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .price span {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .price-alt {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: -6px;
+    }
+
+    .plan ul {
+      margin: 4px 0 0;
+      padding-left: 18px;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .plan li {
+      margin-bottom: 5px;
+    }
+
+    .billing-note {
+      margin-top: 16px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Policy Cards */
+    .policy-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .policy-card + .policy-card {
+      margin-top: 22px;
+    }
+
+    .policy-card h2 {
+      margin-top: 0;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .policy-card h3 {
+      margin: 18px 0 6px;
+      font-size: 1rem;
+      color: var(--primary-dark);
+    }
+
+    .policy-card p,
+    .policy-card li {
+      font-size: 0.95rem;
+      color: #253b34;
+    }
+
+    .policy-card ul {
+      margin: 6px 0 12px;
+      padding-left: 20px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .contact-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 0.94rem;
+    }
+
+    .contact-item strong {
+      display: block;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .updated {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin: 4px 0 12px;
+    }
+
+    /* Footer */
+    footer {
+      background: #102621;
+      color: #dcebe6;
+      padding: 32px 0;
+      margin-top: 24px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-bottom: 14px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .footer-links a {
+      color: #8ee3cf;
+    }
+
+    .footer-meta {
+      font-size: 0.85rem;
+      color: #a9c5bc;
+      margin: 4px 0;
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 36px 0 28px;
+      }
+      .policy-card {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header>
+    <div class="container nav-wrap">
+      <a class="brand" href="#top">
+        <span class="brand-mark">+</span>
+        <span>MedLedger</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#privacy-policy">Privacy Policy</a>
+        <a href="#terms-and-conditions">Terms &amp; Conditions</a>
+        <a href="#refund-policy">Refund Policy</a>
+        <a href="#contact">Contact Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <span class="badge">B2B SaaS Software for Pharmacies &amp; Clinics</span>
+        <h1>Simple Billing, Ledger &amp; Inventory Management for Medical Stores</h1>
+        <p class="lead">
+          <strong>MedLedger</strong> is an Android business management application designed for
+          pharmacy owners, chemists, and clinic counters to manage POS billing, customer credit
+          ledgers, medicine expiry tracking, refill reminders, OPD registers, and compliance logs
+          in one place.
+        </p>
+        <div class="notice-box">
+          <strong>Important Notice:</strong> MedLedger is strictly a <strong>B2B software tool</strong>
+          for record-keeping, billing, and inventory management. MedLedger does <strong>not</strong>
+          sell, stock, prescribe, dispense, or deliver medicines directly to consumers.
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#pricing">View Subscription Plans</a>
+          <a class="btn btn-secondary" href="#contact">Contact Support</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features">
+      <div class="container">
+        <h2>Core Software Features</h2>
+        <p class="section-sub">
+          Built to reduce manual paperwork at the pharmacy counter while keeping owner and staff
+          access neatly organized.
+        </p>
+        <div class="grid">
+          <div class="card">
+            <h3>POS Billing &amp; Printing</h3>
+            <p>Generate customer bills quickly, support barcode scanners, and print thermal receipts via Bluetooth, Wi-Fi, or counter host phone.</p>
+          </div>
+          <div class="card">
+            <h3>Inventory &amp; Expiry Tracking</h3>
+            <p>Organize batches by Nearest Expiry (1, 3, 4, 6 months, or 1 year), A–Z, and Out of Stock to cut wastage and spot low items early.</p>
+          </div>
+          <div class="card">
+            <h3>On Credit Ledger</h3>
+            <p>Record customer credit balances, partial payments, and settlements cleanly with optional staff view/edit controls.</p>
+          </div>
+          <div class="card">
+            <h3>OPD Registers &amp; Refills</h3>
+            <p>Digitize doctor register sheets, compare saved scan photos side by side, and track upcoming patient medicine refills.</p>
+          </div>
+          <div class="card">
+            <h3>AI Document Scanning</h3>
+            <p>Optionally scan wholesale bills, prescriptions, and register sheets to pre-fill rows for fast review before saving.</p>
+          </div>
+          <div class="card">
+            <h3>Tax &amp; Compliance Exports</h3>
+            <p>Maintain controlled medicine logs and export 4-sheet Excel workbooks tailored for Indian CA/GST or international VAT/Sales Tax bookkeeping.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing">
+      <div class="container">
+        <h2>Subscription Plans &amp; Pricing</h2>
+        <p class="section-sub">
+          Start free for 14 days. Upgrade only when your pharmacy needs more AI scans, staff
+          logins, or 1-tap tax exports.
+        </p>
+        <div class="pricing-grid">
+          <div class="card plan">
+            <h3>14-Day Free Trial</h3>
+            <div class="price">₹0 <span>/ 14 days</span></div>
+            <div class="price-alt">International: $0</div>
+            <ul>
+              <li>15 AI vision scans included</li>
+              <li>All POS, Credit, Refill, Barcode &amp; Compliance features</li>
+              <li>Excludes Tax &amp; Compliance Excel Export</li>
+            </ul>
+          </div>
+
+          <div class="card plan">
+            <h3>Basic Manual POS</h3>
+            <div class="price">₹49 <span>/ month</span></div>
+            <div class="price-alt">International: $0.99 / month</div>
+            <ul>
+              <li>0 AI scans (all manual features included)</li>
+              <li>POS, Barcode Mode, Refills, Credit, Expiry &amp; Printing</li>
+              <li>1 Owner login only (no Tax Export)</li>
+            </ul>
+          </div>
+
+          <div class="card plan">
+            <h3>Starter AI</h3>
+            <div class="price">₹149 <span>/ month</span></div>
+            <div class="price-alt">International: $1.99 / month</div>
+            <ul>
+              <li>250 AI scans / month</li>
+              <li>All features except Tax Export</li>
+              <li>1 Owner + 2 Staff logins</li>
+            </ul>
+          </div>
+
+          <div class="card plan featured">
+            <span class="plan-tag">Popular</span>
+            <h3>Growth Pharmacy</h3>
+            <div class="price">₹249 <span>/ month</span></div>
+            <div class="price-alt">International: $3.99 / month</div>
+            <ul>
+              <li>500 AI scans / month</li>
+              <li>All features except Tax Export</li>
+              <li>1 Owner + 3 Staff logins</li>
+            </ul>
+          </div>
+
+          <div class="card plan">
+            <h3>Pro Pharmacy</h3>
+            <div class="price">₹349 <span>/ month</span></div>
+            <div class="price-alt">International: $5.99 / month</div>
+            <ul>
+              <li>800 AI scans / month</li>
+              <li>All features except Tax Export</li>
+              <li>1 Owner + 4 Staff logins</li>
+            </ul>
+          </div>
+
+          <div class="card plan">
+            <h3>Enterprise + Tax Export</h3>
+            <div class="price">₹700 <span>/ month</span></div>
+            <div class="price-alt">International: $9.99 / month</div>
+            <ul>
+              <li>1,500 AI scans / month</li>
+              <li>All features + 1-Tap Tax &amp; Compliance Excel Export</li>
+              <li>1 Owner + 6 Staff logins</li>
+            </ul>
+          </div>
+        </div>
+        <p class="billing-note">
+          Subscriptions in India are billed in INR via <strong>Razorpay (UPI / Cards)</strong>.
+          Subscriptions outside India are processed via <strong>Google Play Billing</strong> in
+          localized currency. Prices are exclusive of any applicable taxes or payment gateway fees.
+        </p>
+      </div>
+    </section>
+
+    <!-- Policies & Legal -->
+    <section>
+      <div class="container">
+
+        <!-- Privacy Policy -->
+        <article id="privacy-policy" class="policy-card">
+          <h2>Privacy Policy</h2>
+          <p class="updated">Last updated: December 19, 2026</p>
+          <p>
+            MedLedger, operated by <strong>Md Mahasin Ansari</strong> ("we", "us", "our"), respects
+            your privacy and is committed to protecting the business and account data you enter into
+            the MedLedger Android application.
+          </p>
+
+          <h3>1. Information We Collect</h3>
+          <ul>
+            <li><strong>Account Information:</strong> Name, email address, and profile identifier provided when you sign in via Google Sign-In.</li>
+            <li><strong>Store &amp; Business Records:</strong> Pharmacy name, address, license/tax ID (optional), inventory items, bills, OPD register entries, customer credit ledgers, refill reminders, staff member roles, and compliance logs that you choose to enter or scan.</li>
+            <li><strong>Scanned Documents &amp; Photos:</strong> Images of wholesale bills, prescriptions, or register sheets captured or selected by the user for AI extraction and verification.</li>
+            <li><strong>Device &amp; Network Information:</strong> Android ID (to help prevent repeated free-trial abuse) and approximate country lookup via public IP address (to display relevant local billing gateways and regional regulatory templates).</li>
+            <li><strong>Optional Referral Information:</strong> A referrer phone number if voluntarily submitted by an eligible store owner in India.</li>
+          </ul>
+
+          <h3>2. How We Use Information</h3>
+          <ul>
+            <li>To authenticate users, sync pharmacy records across authorized store devices, and manage Owner/Staff permissions.</li>
+            <li>To process AI document scans and produce editable draft entries for user review.</li>
+            <li>To process paid subscriptions via authorized payment providers (Razorpay in India; Google Play Billing internationally).</li>
+            <li>To provide customer support, prevent misuse of free trials, and improve application reliability.</li>
+          </ul>
+
+          <h3>3. Data Storage, Security &amp; Retention</h3>
+          <p>
+            Account and store records are stored using secure cloud infrastructure (such as Google
+            Firebase Authentication and Cloud Firestore) protected by access rules. Standard
+            temporary transfer photos may be automatically purged on a rolling 7-day cycle, while
+            records designated by the store owner for pharmacy record-keeping remain tied to the
+            account until deleted or requested for removal. We do <strong>not</strong> sell your
+            personal or business data to third parties.
+          </p>
+
+          <h3>4. Third-Party Services</h3>
+          <p>
+            We rely on trusted infrastructure providers strictly to operate MedLedger, including
+            Google Firebase, Cloudflare storage/hosting services, Razorpay (India payments), and
+            Google Play Billing (international payments). Each provider handles data under its own
+            privacy policy and security standards.
+          </p>
+
+          <h3>5. Your Rights &amp; Data Deletion</h3>
+          <p>
+            You may request access, correction, or deletion of your MedLedger account and associated
+            data by emailing <a href="mailto:lipzigalex@gmail.com">lipzigalex@gmail.com</a> from
+            your registered email address. We will process verified deletion requests within a
+            reasonable timeframe (typically 7 business days), subject to any legal record-retention
+            requirements.
+          </p>
+        </article>
+
+        <!-- Terms and Conditions -->
+        <article id="terms-and-conditions" class="policy-card">
+          <h2>Terms and Conditions</h2>
+          <p class="updated">Last updated: December 19, 2026</p>
+
+          <h3>1. Nature of Service (B2B Software Only)</h3>
+          <p>
+            MedLedger is a B2B pharmacy billing, ledger, and inventory management software tool
+            operated by <strong>Md Mahasin Ansari</strong>. MedLedger is <strong>not</strong> a
+            pharmacy, online medicine retailer, tele-pharmacy, or healthcare provider, and does not
+            sell, supply, or dispense medicines or medical advice to consumers.
+          </p>
+
+          <h3>2. Eligibility &amp; Account Responsibility</h3>
+          <p>
+            You agree to provide accurate store information, safeguard your Google login credentials,
+            and manage staff permissions responsibly. You are solely responsible for all records,
+            invoices, and actions taken by users invited to your store workspace.
+          </p>
+
+          <h3>3. AI Scanning &amp; Regulatory Disclaimer</h3>
+          <p>
+            AI-extracted rows (from handwritten registers, prescriptions, or wholesale bills) are
+            drafts only and must be reviewed and verified by the pharmacy owner or staff before
+            saving or dispensing. Built-in drug regulation labels, starter lists, and tax export
+            templates are assistive bookkeeping tools only; laws, tax codes, and controlled-drug
+            schedules vary by jurisdiction and change frequently. Pharmacy owners remain fully
+            responsible for verifying compliance with local drug authorities, licensing rules, and
+            statutory tax filings.
+          </p>
+
+          <h3>4. Subscriptions &amp; Payments</h3>
+          <p>
+            Paid features and monthly AI scan allowances require an active subscription. Payments
+            in India are processed through Razorpay (INR), and payments outside India are processed
+            through Google Play Billing. Plan allowances reset each billing cycle and unused AI
+            scan credits do not roll over unless explicitly stated.
+          </p>
+
+          <h3>5. Acceptable Use &amp; Termination</h3>
+          <p>
+            You must not misuse the app, attempt to bypass free-trial controls, upload unlawful
+            content, or reverse engineer the service. We may suspend accounts that violate these
+            terms or engage in fraudulent activity.
+          </p>
+
+          <h3>6. Limitation of Liability &amp; Governing Law</h3>
+          <p>
+            MedLedger is provided on an "as-is" and "as-available" basis. To the maximum extent
+            permitted by law, Md Mahasin Ansari shall not be liable for indirect, incidental, or
+            regulatory penalties arising from unverified AI output, outdated drug lists, tax filing
+            errors, or internet/service outages. These terms are governed by the laws of India.
+          </p>
+        </article>
+
+        <!-- Refund and Cancellation Policy -->
+        <article id="refund-policy" class="policy-card">
+          <h2>Refund and Cancellation Policy</h2>
+          <p class="updated">Last updated: December 19, 2026</p>
+
+          <h3>1. Subscription Cancellation</h3>
+          <p>
+            You may cancel your MedLedger monthly subscription at any time before your next billing
+            date:
+          </p>
+          <ul>
+            <li><strong>India (Razorpay):</strong> Email <a href="mailto:lipzigalex@gmail.com">lipzigalex@gmail.com</a> with your registered email and store name/ID, or cancel your autopay mandate inside your UPI/Razorpay app.</li>
+            <li><strong>International (Google Play):</strong> Cancel directly from the Google Play Store app under <em>Payments &amp; Subscriptions → Subscriptions → MedLedger</em>.</li>
+          </ul>
+          <p>
+            After cancellation, your current paid plan remains active until the end of the already
+            paid billing period, after which your store reverts to read-only access for new entries
+            until renewed.
+          </p>
+
+          <h3>2. Refund Eligibility</h3>
+          <ul>
+            <li><strong>Duplicate or Failed Charges:</strong> If you were accidentally charged twice or charged without your plan activating, email us within <strong>7 days</strong> with your payment reference/transaction ID for a full refund of the duplicate or failed charge.</li>
+            <li><strong>General Usage:</strong> Because MedLedger offers a <strong>14-day free trial</strong> with 15 AI scans to evaluate the software before paying, completed subscription cycles where the plan and/or AI scan credits were activated and used are generally non-refundable for partial months.</li>
+            <li><strong>Google Play Purchases:</strong> Refunds for international Google Play subscriptions are governed by Google Play's refund policy and processing workflow.</li>
+          </ul>
+
+          <h3>3. Refund Processing Time</h3>
+          <p>
+            Approved Razorpay refunds are initiated back to the original payment method within
+            <strong>5–7 business days</strong> (actual bank credit timing depends on your bank or
+            UPI provider).
+          </p>
+        </article>
+
+        <!-- Contact Us -->
+        <article id="contact" class="policy-card">
+          <h2>Contact Us</h2>
+          <p>
+            Have questions about MedLedger, billing, cancellations, refunds, or data privacy?
+            Reach out using the details below. We aim to respond within <strong>2–3 business
+            days</strong>.
+          </p>
+          <div class="contact-grid">
+            <div class="contact-item">
+              <strong>Operated By</strong>
+              Md Mahasin Ansari<br />
+              (MedLedger Software)
+            </div>
+            <div class="contact-item">
+              <strong>Email Support</strong>
+              <a href="mailto:lipzigalex@gmail.com">lipzigalex@gmail.com</a>
+            </div>
+            <div class="contact-item">
+              <strong>Mailing Address</strong>
+              Balarampur, Purulia,<br />
+              West Bengal 723143, India
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Navigation -->
+  <footer>
+    <div class="container">
+      <div class="footer-links" aria-label="Footer Navigation">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#privacy-policy">Privacy Policy</a>
+        <a href="#terms-and-conditions">Terms &amp; Conditions</a>
+        <a href="#refund-policy">Refund &amp; Cancellation Policy</a>
+        <a href="#contact">Contact Us</a>
+      </div>
+      <p class="footer-meta">
+        MedLedger is a B2B pharmacy billing, ledger, and inventory management software app. It does
+        not sell medicines directly to consumers.
+      </p>
+      <p class="footer-meta">
+        &copy; 2026 MedLedger &bull; Operated by Md Mahasin Ansari, Balarampur, Purulia, West Bengal
+        723143, India &bull; <a href="mailto:lipzigalex@gmail.com" style="color:#8ee3cf;">lipzigalex@gmail.com</a>
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>
